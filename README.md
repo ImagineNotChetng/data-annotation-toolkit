@@ -1,5 +1,9 @@
 # data-annotation-toolkit — Version 2
 
+[![Streamlit demo](https://img.shields.io/badge/Streamlit-Open%20demo-blue)](https://data-annotation-toolkit-ks.streamlit.app/)
+
+**[Open live demo](https://data-annotation-toolkit-ks.streamlit.app/)** · [Developer portfolio](https://surwasekiran1.github.io/developer-portfolio/)
+
 Upload YOLO TXT or CVAT image XML; inspect invalid boxes, class counts and YOLO duplicates; export JSON. CVAT tracks and polygons are unsupported.
 
 ## Run locally
@@ -22,3 +26,10 @@ Use Streamlit Community Cloud, select this repository, main branch and app.py. F
 ## Contributing
 
 Open issues with synthetic reproducible examples and submit tests with changes.
+
+## Explore the projects
+
+- [data-annotation-toolkit demo](https://data-annotation-toolkit-ks.streamlit.app/) · [Source](https://github.com/Surwasekiran1/data-annotation-toolkit)
+- [ai-toolkit demo](https://ai-toolkit-ks.streamlit.app/) · [Source](https://github.com/Surwasekiran1/ai-toolkit)
+- [excel-automation-toolkit demo](https://excel-automation-toolkit-ks.streamlit.app/) · [Source](https://github.com/Surwasekiran1/excel-automation-toolkit)
+- [developer-portfolio demo](https://surwasekiran1.github.io/developer-portfolio/) · [Source](https://github.com/Surwasekiran1/developer-portfolio)
