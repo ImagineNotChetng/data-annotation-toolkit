@@ -1,12 +1,20 @@
-# data-annotation-toolkit — Version 2
+# Annotation Quality Dashboard
 
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![CI](https://github.com/Surwasekiran1/data-annotation-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Surwasekiran1/data-annotation-toolkit/actions/workflows/ci.yml)
+![Annotation QA workspace: an illustration of labeled bounding boxes](docs/annotation-dashboard.svg)
 
-[![Streamlit demo](https://img.shields.io/badge/Streamlit-Open%20demo-blue)](https://data-annotation-toolkit-ks.streamlit.app/)
+**Check object-detection labels before handoff.** Drop in a YOLO TXT or CVAT image XML file, review what needs attention, and download a JSON quality report.
 
-**[Open live demo](https://data-annotation-toolkit-ks.streamlit.app/)** · [Developer portfolio](https://surwasekiran1.github.io/developer-portfolio/)
+[![Open live demo](https://img.shields.io/badge/Live%20demo-Open%20the%20dashboard-0F766E)](https://data-annotation-toolkit-ks.streamlit.app/) [![CI](https://github.com/Surwasekiran1/data-annotation-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Surwasekiran1/data-annotation-toolkit/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Upload YOLO TXT or CVAT image XML; inspect invalid boxes, class counts and YOLO duplicates; export JSON. CVAT tracks and polygons are unsupported.
+## Try the workflow
+
+| 01 · Add labels | 02 · Review findings | 03 · Export |
+| --- | --- | --- |
+| Choose YOLO TXT or CVAT XML. Upload one or more files, or select **Try synthetic example**. | See invalid boxes, YOLO duplicates, and class counts in **By file** and **By class**. | Download per-file findings and class counts as `qc.json`. |
+
+**Best for:** annotation leads and reviewers preparing a batch for handoff. CVAT tracks and polygons are not checked. Use synthetic or non-confidential files on the public demo.
+
+[Developer portfolio](https://surwasekiran1.github.io/developer-portfolio/) · [Report an issue](https://github.com/Surwasekiran1/data-annotation-toolkit/issues/new/choose)
 
 ## Run locally
 

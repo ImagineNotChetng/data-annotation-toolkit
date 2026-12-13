@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="252" viewBox="0 0 1080 252" role="img" aria-labelledby="t d">
+<title id="t">Annotation Quality Dashboard</title>
+<desc id="d">A dark navy header with bright teal bounding boxes representing annotation review.</desc>
+<defs>
+  <radialGradient id="g" cx="88%" cy="20%" r="85%"><stop stop-color="#164E63"/><stop offset="1" stop-color="#111827"/></radialGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#99F6E4" opacity=".22"/></pattern>
+</defs>
+<rect x="1" y="1" width="1078" height="250" rx="22" fill="url(#g)" stroke="#334155" stroke-width="2"/>
+<rect x="640" y="25" width="396" height="202" rx="16" fill="url(#dots)"/>
+<g font-family="system-ui, -apple-system, sans-serif">
+  <text x="54" y="64" fill="#99F6E4" font-size="16" font-weight="700" letter-spacing="3">01 / DATA QUALITY</text>
+  <text x="52" y="124" fill="#F7F8FC" font-size="51" font-weight="780" letter-spacing="-1.5">Annotation QC</text>
+  <text x="54" y="161" fill="#E2E8F0" font-size="22">Inspect labels. Review findings. Export a QC report.</text>
+  <text x="54" y="205" fill="#99F6E4" font-size="17" font-weight="650">YOLO TXT  /  CVAT XML  /  JSON</text>
+  <rect x="690" y="76" width="150" height="118" rx="4" fill="#0F766E" fill-opacity=".2" stroke="#5EEAD4" stroke-width="2"/>
+  <rect x="843" y="113" width="127" height="89" rx="4" fill="#0F766E" fill-opacity=".2" stroke="#5EEAD4" stroke-width="2"/>
+  <rect x="690" y="52" width="74" height="24" rx="4" fill="#99F6E4"/>
+  <rect x="843" y="89" width="74" height="24" rx="4" fill="#99F6E4"/>
+  <text x="700" y="69" fill="#111827" font-size="12" font-weight="700">LABEL A</text>
+  <text x="853" y="106" fill="#111827" font-size="12" font-weight="700">LABEL B</text>
+</g></svg>
