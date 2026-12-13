@@ -1,24 +1,24 @@
 # data-annotation-toolkit — Version 2
 
-Upload YOLO text or CVAT image XML, inspect invalid boxes, exact duplicates (YOLO), class counts and export JSON reports. CVAT tracks and polygons are not supported.
+Upload YOLO TXT or CVAT image XML; inspect invalid boxes, class counts and YOLO duplicates; export JSON. CVAT tracks and polygons are unsupported.
 
 ## Run locally
 
-Python 3.10+ required.
+Python 3.10+.
 
 ```sh
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-## Testing
+## Tests
 
-`python -m unittest -v`
+Run `python -m unittest -v`.
 
-## Free deployment option
+## Deployment
 
-Use Streamlit Community Cloud (subject to its limits), connect this public repository and select main / app.py. Do not upload confidential data to public deployments. Never commit API keys.
+Use Streamlit Community Cloud, select this repository, main branch and app.py. Free hosting is subject to limits. Do not upload confidential data or commit API keys.
 
 ## Contributing
 
-Submit issues and pull requests with reproducible examples and tests.
+Open issues with synthetic reproducible examples and submit tests with changes.
