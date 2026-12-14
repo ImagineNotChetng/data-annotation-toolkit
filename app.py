@@ -149,3 +149,37 @@ with results:
                 type="primary",
             )
             st.caption("JSON includes the per-file findings and class counts shown above.")
+
+
+st.divider()
+st.header("Dataset interchange")
+st.caption("Bounding boxes only. Conversion discards format-specific metadata. Use non-confidential data.")
+from dataset import parse, validate, export
+source=st.selectbox("Source format",["coco","yolo","cvat","voc"])
+target=st.selectbox("Target format",["coco","yolo","cvat","voc"])
+upload=st.file_uploader("Dataset annotation file",type=["json","xml","txt"],key="dataset-upload")
+width=st.number_input("YOLO image width",min_value=1,value=100)
+height=st.number_input("YOLO image height",min_value=1,value=100)
+names=st.text_input("YOLO class names (comma separated, optional)")
+if upload:
+    try:
+        if upload.size>10*1024*1024: raise ValueError("Maximum dataset file size is 10 MB")
+        images=parse(upload.getvalue().decode("utf-8-sig"),source,name=upload.name.rsplit(".",1)[0]+".jpg",width=width,height=height,classes=[n.strip() for n in names.split(",")] if names.strip() else None)
+        report=validate(images)
+        a,b,c=st.columns(3)
+        a.metric("Images",report["images"])
+        b.metric("Boxes",report["boxes"])
+        c.metric("Findings",len(report["findings"]))
+        if report["classes"]: st.bar_chart(report["classes"])
+        st.dataframe(report["findings"])
+        st.download_button("Download dataset report",json.dumps(report,indent=2),"dataset-report.json")
+        try:
+            converted=export(images,target)
+            if target=="yolo":
+                bundle=json.loads(converted)
+                st.download_button("Download YOLO labels",bundle["labels"],"labels.txt")
+                st.download_button("Download class mapping and dimensions",converted,"yolo-metadata.json")
+            else:
+                st.download_button("Download converted annotations",converted,"converted."+("json" if target=="coco" else "xml"))
+        except ValueError as exc: st.warning(str(exc))
+    except (ValueError,KeyError,TypeError,ParseError,OverflowError) as exc: st.error(str(exc))
