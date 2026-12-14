@@ -13,3 +13,6 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m compileall -q app.py advanced.py
       - run: python -m unittest -v
+
+      - run: python -m pip install .
+      - run: python -c "from annotation_qc import inspect_yolo; assert inspect_yolo('0 .5 .5 .2 .2')['valid'] == 1"
