@@ -52,7 +52,7 @@ def parse(text, fmt, name="image.jpg", width=100, height=100, classes=None):
     if "<!DOCTYPE" in text.upper() or "<!ENTITY" in text.upper(): raise ValueError("XML declarations not supported")
     root=ET.fromstring(text)
     if fmt=="cvat":
-        if root.tag!="annotations" or any(root.iter("track")): raise ValueError("Expected CVAT image annotations")
+        if root.tag!="annotations" or next(root.iter("track"), None) is not None: raise ValueError("Expected CVAT image annotations")
         result=[]
         for i in root.findall("image"):
             boxes=[]
