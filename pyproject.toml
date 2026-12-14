@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "annotation-qc-toolkit"
+version = "2.0.0"
+description = "Lightweight YOLO and CVAT bounding-box quality checks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Surwasekiran1/data-annotation-toolkit"
+
+[tool.setuptools]
+py-modules = ["toolkit", "advanced", "annotation_qc"]
