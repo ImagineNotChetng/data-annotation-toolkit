@@ -81,3 +81,7 @@ python -m unittest -v
 ```
 
 PyPI publication requires a verified account and an available package name. This repository does not claim publication or external adoption.
+
+### Publishing
+
+See the [Trusted Publishing setup guide](docs/publishing.md). The publishing workflow supports a build-only dry run and an explicitly enabled production upload. PyPI publication is pending account configuration.
