@@ -1,0 +1,29 @@
+name: Verify published PyPI package
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-pypi.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m venv /tmp/pypi-check
+      - run: /tmp/pypi-check/bin/python -m pip install --index-url https://pypi.org/simple --no-cache-dir annotation-qc-toolkit==2.0.0
+      - run: |
+          cd /tmp
+          /tmp/pypi-check/bin/python - <<'PY'
+          from importlib.metadata import version
+          from annotation_qc import parse, validate, export
+          assert version("annotation-qc-toolkit") == "2.0.0"
+          images = parse("0 .5 .5 .2 .2", "yolo")
+          assert validate(images)["findings"] == []
+          for fmt in ("coco", "cvat", "voc"):
+              assert validate(parse(export(images, fmt), fmt))["boxes"] == 1
+          print("Published package verified")
+          PY
