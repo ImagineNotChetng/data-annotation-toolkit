@@ -52,3 +52,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Report a bug or request a feature](https://github.com/Surwasekiran1/data-annotation-toolkit/issues/new/choose)
 
 Version 2.0.0 is planned; see the changelog for current scope. No external developer programme affiliation is claimed.
+
+## Python library integration
+
+Install with `python -m pip install git+https://github.com/Surwasekiran1/data-annotation-toolkit.git`. Import `inspect_yolo` and `inspect_cvat` from `annotation_qc`. See [integration guide](docs/adoption.md) for examples and limitations. The package is not yet published on PyPI.
