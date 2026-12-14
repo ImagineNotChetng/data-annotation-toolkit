@@ -56,3 +56,28 @@ Version 2.0.0 is planned; see the changelog for current scope. No external devel
 ## Python library integration
 
 Install with `python -m pip install git+https://github.com/Surwasekiran1/data-annotation-toolkit.git`. Import `inspect_yolo` and `inspect_cvat` from `annotation_qc`. See [integration guide](docs/adoption.md) for examples and limitations. The package is not yet published on PyPI.
+
+
+## Dataset interchange (bounding boxes)
+
+Supported formats: COCO JSON, YOLO TXT, CVAT image XML, Pascal VOC XML.
+
+```python
+from annotation_qc import parse, validate, export
+images = parse("0 .5 .5 .2 .2", "yolo", width=640, height=480, classes=["object"])
+print(validate(images))
+print(export(images, "coco"))
+```
+
+YOLO input needs real image dimensions and optional class mapping. YOLO export returns JSON containing label text, dimensions and class mapping; the dashboard offers separate downloads. YOLO and VOC exports accept one image at a time. VOC uses one-based inclusive coordinates and rounds outward on export. Conversion preserves bounding boxes and class names, not arbitrary metadata, segmentation, tracking or keypoints. Empty images are review candidates, not proof of missing labels. Duplicate detection is exact, not IoU-based.
+
+### Build locally
+
+```sh
+python -m pip install build twine
+python -m build
+python -m twine check dist/*
+python -m unittest -v
+```
+
+PyPI publication requires a verified account and an available package name. This repository does not claim publication or external adoption.
