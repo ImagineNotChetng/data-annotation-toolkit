@@ -25,6 +25,14 @@ print(export(images, "coco"))
 
 [PyPI release](https://pypi.org/project/annotation-qc-toolkit/2.0.0/) · [Release notes](CHANGELOG.md) · [Integration guide](docs/adoption.md) · [Community roadmap](docs/community.md)
 
+## Tutorials and integrations
+
+- [Dataset quality gate before model training](docs/tutorials.md#1-add-a-quality-gate-before-model-training)
+- [YOLO to COCO conversion](docs/tutorials.md#2-convert-yolo-to-coco)
+- [CVAT and Pascal VOC quality review](docs/tutorials.md#3-review-cvat-or-pascal-voc-exports)
+- [GitHub Actions integration](docs/tutorials.md#4-add-a-github-actions-gate)
+- [Runnable examples](examples/) · [Adoption evidence](docs/adoption-log.md) · [Official GitHub release](https://github.com/Surwasekiran1/data-annotation-toolkit/releases/tag/v2.0.0)
+
 ## Try the workflow
 
 | 01 · Add labels | 02 · Review findings | 03 · Export |
